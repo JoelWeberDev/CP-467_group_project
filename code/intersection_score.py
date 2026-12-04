@@ -81,6 +81,8 @@ class VehicleResult:
     waiting_at_end: bool
     # Per-frame waiting flag, aligned with frames first_frame..last_frame (for drawing).
     waiting: list[bool] = field(repr=False, default_factory=list)
+    # Tracker IDs joined into this vehicle by stitch_tracks.
+    members: list[int] = field(default_factory=list)
 
 
 @dataclass
@@ -172,7 +174,7 @@ def _dense_track(observations: list[tuple[int, np.ndarray]]) -> tuple[np.ndarray
     return all_frames, dense
 
 
-def stitch_tracks(tracks: Tracks, config: ScoringConfig) -> Tracks:
+def stitch_tracks(tracks: Tracks, config: ScoringConfig, members: dict[int, list[int]] | None = None) -> Tracks:
     """Join tracks that end stopped with ones that start at the same place shortly after.
 
     Waiting vehicles are the ones most often hidden (queued behind a bus, under a
@@ -226,6 +228,8 @@ def stitch_tracks(tracks: Tracks, config: ScoringConfig) -> Tracks:
         used_head.add(b)
         merged[root].extend(merged.pop(b))
         parent[b] = root
+        if members is not None:
+            members.setdefault(root, [root]).extend(members.pop(b, [b]))
         # Any later joins onto b's tail now extend root.
         info[root]["end"] = info[b]["end"]
     return merged
@@ -329,8 +333,9 @@ def score_intersection(
                 clipped[tid] = kept
         tracks = clipped
 
+    members: dict[int, list[int]] = {}
     if stitch:
-        tracks = stitch_tracks(tracks, config)
+        tracks = stitch_tracks(tracks, config, members)
 
     clip_last = num_frames - 1
     results, parked = [], 0
@@ -341,6 +346,7 @@ def score_intersection(
         if result.wait_seconds < 0:
             parked += 1
             continue
+        result.members = members.get(tid, [tid])
         results.append(result)
 
     duration = num_frames * config.seconds_per_frame

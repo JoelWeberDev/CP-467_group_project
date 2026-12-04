@@ -303,7 +303,11 @@ class OCSort:
                 box = track.state()
             else:
                 box = track.last_observation[:4]
-            if track.time_since_update < 1 and (track.hit_streak >= self.min_hits or self.frame_count <= self.min_hits):
+            # Original OC-SORT re-hides a track for min_hits frames after every miss. Once a
+            # track has been confirmed we keep reporting it on every matched frame instead,
+            # so a single missed detection does not cost three frames of a vehicle's history.
+            confirmed = track.hits >= self.min_hits or track.hit_streak >= self.min_hits
+            if track.time_since_update < 1 and (confirmed or self.frame_count <= self.min_hits):
                 outputs.append(np.concatenate([box, [track.id]]))
             if track.time_since_update <= self.max_age:
                 survivors.append(track)
