@@ -1,0 +1,32 @@
+{
+  "run_name": "2026-11-21_18-43-01",
+  "model": "yolo26l.pt",
+  "train_kwargs": {
+    "data": "/content/data/uavdt_yolo/data.yaml",
+    "epochs": 50,
+    "imgsz": 640,
+    "batch": 16,
+    "project": "/content/drive/MyDrive/CP-467/group_project/models/yolo",
+    "name": "2026-11-21_18-43-01",
+    "exist_ok": true,
+    "val": true,
+    "save": true,
+    "plots": true
+  },
+  "defaults_this_run_relies_on": {
+    "optimizer": "auto",
+    "lr0": 0.01,
+    "letterbox_resize": true
+  },
+  "metrics": {
+    "correct_detection": "A predicted bounding box is correct if it overlaps a ground-truth bounding box of the same class with an IoU of at least 0.5.",
+    "precision": "TP / (TP + FP). Penalises false positives.",
+    "recall": "TP / (TP + FN). Penalises false negatives.",
+    "f1": "2 * (precision * recall) / (precision + recall). Computed per epoch from Ultralytics validation precision and recall.",
+    "map_50": "Mean average precision at IoU 0.5.",
+    "fps": "Images per second, measured once after training on single images using weights/best.pt. The network shape does not change between epochs, so this speed belongs to the run rather than to one epoch.",
+    "best_epoch": "The epoch with the highest validation F1. Detection matters more here than tight boxes, and F1 rewards both precision and recall.",
+    "library_checkpoint": "weights/best.pt is chosen by Ultralytics default fitness (0.1 * mAP@0.5 + 0.9 * mAP@0.5:0.95). That epoch can differ from the best F1 epoch.",
+    "training_scores": "Ultralytics logs per-epoch training losses (box/cls/dfl or l1) but does not compute training-split precision, recall, F1, or mAP."
+  }
+}

@@ -33,8 +33,11 @@ import random
 import shutil
 from collections import Counter, defaultdict
 
-# Output class order. YOLO class ids are the list index; COCO category ids are index + 1.
-CLASSES = ("car", "truck", "bus")
+# Source classes read from UAVDT M-sequences.
+SOURCE_CLASSES = ("car", "truck", "bus")
+
+# Default merged output class. YOLO class ids are the list index; COCO category ids are index + 1.
+CLASSES = ("vehicle",)
 
 # Source split each output split is drawn from.
 SOURCE_SPLIT = {"train": "train", "val": "train", "test": "test"}
@@ -70,6 +73,7 @@ def prepareUAVDT(
     formats: tuple[str, ...] = ("yolo", "coco"),
     replace: bool = False,
     exclude_sequences: frozenset[str] = EXCLUDED_SEQUENCES,
+    merge_classes: bool = True,
 ) -> dict[str, str]:
     """Build the YOLO and/or COCO versions of UAVDT under dst_dir.
 
@@ -82,6 +86,9 @@ def prepareUAVDT(
         seed: Seed for picking validation sequences, so the split is repeatable.
         formats: Any of "yolo" and "coco".
         replace: Rebuild an output that already exists. Otherwise it is skipped.
+        exclude_sequences: Sequence names to skip (defaults to broken M-sequences).
+        merge_classes: When True (default), merge car, truck, and bus into a single
+            "vehicle" class so inconsistent UAVDT vehicle-type labels do not penalize F1.
 
     Returns:
         The output folder for each format that was requested.
@@ -101,10 +108,12 @@ def prepareUAVDT(
     if not todo:
         return out_dirs
 
-    class_map = _class_map(src_dir)
+    output_classes = CLASSES if merge_classes else SOURCE_CLASSES
+    class_map = _class_map(src_dir, merge_classes=merge_classes)
     splits = _split_frames(src_dir, val_fraction, frame_stride, seed, exclude_sequences)
     if exclude_sequences:
         print(f"Excluding {len(exclude_sequences)} bad sequences: {sorted(exclude_sequences)}")
+    print(f"Output classes ({len(output_classes)}): {list(output_classes)}")
     for split, frames in splits.items():
         print(f"{split}: {len(frames)} images from {len({_sequence(f) for f in frames})} sequences")
 
@@ -115,9 +124,9 @@ def prepareUAVDT(
 
     writers = []
     if "yolo" in todo:
-        writers.append(_YoloWriter(out_dirs["yolo"]))
+        writers.append(_YoloWriter(out_dirs["yolo"], output_classes))
     if "coco" in todo:
-        writers.append(_CocoWriter(out_dirs["coco"]))
+        writers.append(_CocoWriter(out_dirs["coco"], output_classes))
 
     for split, frames in splits.items():
         source = SOURCE_SPLIT[split]
@@ -127,7 +136,7 @@ def prepareUAVDT(
         for image_name in frames:
             image_path = os.path.join(src_dir, source, "img", image_name)
             record = _read_annotation(os.path.join(src_dir, source, "ann", image_name + ".json"), class_map)
-            box_counts.update(CLASSES[box[0]] for box in record["boxes"])
+            box_counts.update(output_classes[box[0]] for box in record["boxes"])
             for writer in writers:
                 writer.add_image(split, image_name, image_path, record)
         for writer in writers:
@@ -139,14 +148,19 @@ def prepareUAVDT(
     return out_dirs
 
 
-def _class_map(src_dir: str) -> dict[int, int]:
-    """Map Supervisely class ids to output class indices. Classes not in CLASSES are dropped."""
+def _class_map(src_dir: str, merge_classes: bool = True) -> dict[int, int]:
+    """Map Supervisely class ids to output class indices.
+
+    When merge_classes is True, car, truck, and bus all map to class index 0 ("vehicle").
+    """
     with open(os.path.join(src_dir, "meta.json"), encoding="utf-8") as handle:
         meta = json.load(handle)
     by_title = {c["title"]: c["id"] for c in meta["classes"]}
-    missing = [name for name in CLASSES if name not in by_title]
+    missing = [name for name in SOURCE_CLASSES if name not in by_title]
     assert not missing, f"EE: classes missing from meta.json: {missing}"
-    return {by_title[name]: index for index, name in enumerate(CLASSES)}
+    if merge_classes:
+        return {by_title[name]: 0 for name in SOURCE_CLASSES}
+    return {by_title[name]: index for index, name in enumerate(SOURCE_CLASSES)}
 
 
 def _sequence(image_name: str) -> str:
@@ -222,8 +236,9 @@ def _link_or_copy(src: str, dst: str) -> None:
 
 
 class _YoloWriter:
-    def __init__(self, root: str):
+    def __init__(self, root: str, classes: tuple[str, ...] = CLASSES):
         self.root = root
+        self.classes = classes
 
     def start_split(self, split: str) -> None:
         os.makedirs(os.path.join(self.root, "images", split))
@@ -252,19 +267,19 @@ class _YoloWriter:
             "train: images/train\n",
             "val: images/val\n",
             "test: images/test\n",
-            f"nc: {len(CLASSES)}\n",
+            f"nc: {len(self.classes)}\n",
             "names:\n",
-            *[f"  {index}: {name}\n" for index, name in enumerate(CLASSES)],
+            *[f"  {index}: {name}\n" for index, name in enumerate(self.classes)],
         ]
         with open(os.path.join(self.root, "data.yaml"), "w", encoding="utf-8") as handle:
             handle.writelines(lines)
 
 
 class _CocoWriter:
-    def __init__(self, root: str):
+    def __init__(self, root: str, classes: tuple[str, ...] = CLASSES):
         self.root = root
         self.categories = [
-            {"id": index + 1, "name": name, "supercategory": "vehicle"} for index, name in enumerate(CLASSES)
+            {"id": index + 1, "name": name, "supercategory": "vehicle"} for index, name in enumerate(classes)
         ]
 
     def start_split(self, split: str) -> None:
