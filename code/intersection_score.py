@@ -30,9 +30,10 @@ Edge cases handled (see ScoringConfig for the knobs):
 - Short or spurious tracks: tracks visible for under min_track_seconds are dropped.
 - Parked vehicles: a vehicle stationary for its entire visible life and for longer
   than parked_seconds is treated as parked, not waiting, and excluded.
-- Occlusion / ID switches: a track that ends while stopped and a new track that
-  begins at the same spot shortly after are joined (stitch_tracks), so a waiting
-  car that is briefly hidden is not counted as two short waits.
+- Occlusion / ID switches: a track that ends and a new track that begins shortly
+  after where the old one was heading are joined (stitch_tracks), so a waiting
+  car that is briefly hidden is not counted as two short waits, and fragments
+  do not inflate N.
 - Censoring: vehicles already waiting when the clip starts, or still waiting when
   it ends, have an unknown true wait. They are flagged so it is visible how much
   of the score rests on them.
@@ -57,9 +58,9 @@ class ScoringConfig:
     stop_speed: float = 0.15          # Box sizes / s. Below this the vehicle starts waiting.
     move_speed: float = 0.35          # Box sizes / s. Above this a waiting vehicle is moving again.
     min_stop_seconds: float = 1.0     # Ignore stops shorter than this.
-    min_track_seconds: float = 1.0    # Ignore tracks visible for less than this.
+    min_track_seconds: float = 2.0    # Ignore tracks visible for less than this (tuned on UAVDT val).
     parked_seconds: float = 120.0     # Stationary the whole time and longer than this -> parked.
-    stitch_seconds: float = 2.0       # Max gap to join a stopped track with a new one at the same spot.
+    stitch_seconds: float = 4.0       # Max gap to join a track with one starting where it was heading (tuned on val).
     stitch_distance: float = 0.6      # Max centre distance for that join, in box sizes.
     frame_stride: int = 1             # Source frames between consecutive track frames.
 
@@ -175,12 +176,17 @@ def _dense_track(observations: list[tuple[int, np.ndarray]]) -> tuple[np.ndarray
 
 
 def stitch_tracks(tracks: Tracks, config: ScoringConfig, members: dict[int, list[int]] | None = None) -> Tracks:
-    """Join tracks that end stopped with ones that start at the same place shortly after.
+    """Join a track that ends with one that starts where it would have been shortly after.
+
+    Each track's end is extrapolated with its last observed velocity across the gap
+    (for a stopped vehicle that is simply where it stood). A new track starting
+    within stitch_distance box sizes of that point, within stitch_seconds, is taken
+    to be the same vehicle.
 
     Waiting vehicles are the ones most often hidden (queued behind a bus, under a
     sign), and every ID switch there splits one long wait into two short ones,
-    which t^a undervalues. Only joins where the end of the old track is stationary,
-    so moving vehicles that merely pass the same point are left alone.
+    which t^a undervalues. Fragments also inflate N, the vehicle count, which pulls
+    the average cost per vehicle down.
     """
     max_gap = max(1, int(round(config.stitch_seconds / config.seconds_per_frame)))
     window = max(1, int(round(config.window_seconds / config.seconds_per_frame)))
@@ -191,14 +197,11 @@ def stitch_tracks(tracks: Tracks, config: ScoringConfig, members: dict[int, list
         centres = np.column_stack([(boxes[:, 0] + boxes[:, 2]) / 2, (boxes[:, 1] + boxes[:, 3]) / 2])
         sizes = np.sqrt(np.clip((boxes[:, 2] - boxes[:, 0]) * (boxes[:, 3] - boxes[:, 1]), 1, None))
         tail = min(window, len(frames) - 1)
-        end_speed = (
-            np.linalg.norm(centres[-1] - centres[-1 - tail]) / (tail * config.seconds_per_frame) / sizes[-1]
-            if tail > 0 else 0.0
-        )
+        velocity = (centres[-1] - centres[-1 - tail]) / tail if tail > 0 else np.zeros(2)  # px / frame
         info[track_id] = {
             "start": frames[0], "end": frames[-1],
             "start_centre": centres[0], "end_centre": centres[-1],
-            "size": float(np.median(sizes)), "end_stopped": end_speed < config.move_speed,
+            "velocity": velocity, "size": float(np.median(sizes)),
         }
 
     merged: Tracks = {tid: list(obs) for tid, obs in tracks.items()}
@@ -206,13 +209,12 @@ def stitch_tracks(tracks: Tracks, config: ScoringConfig, members: dict[int, list
     # Candidates sorted by gap, so the closest-in-time join wins.
     candidates = []
     for a, ia in info.items():
-        if not ia["end_stopped"]:
-            continue
         for b, ib in info.items():
             gap = ib["start"] - ia["end"]
             if a == b or gap <= 0 or gap > max_gap:
                 continue
-            distance = np.linalg.norm(ib["start_centre"] - ia["end_centre"]) / max(ia["size"], 1.0)
+            expected = ia["end_centre"] + ia["velocity"] * gap
+            distance = np.linalg.norm(ib["start_centre"] - expected) / max(ia["size"], 1.0)
             if distance <= config.stitch_distance:
                 candidates.append((gap, distance, a, b))
     used_tail, used_head = set(), set()

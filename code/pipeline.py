@@ -233,9 +233,13 @@ def load_detection_cache(path: str) -> dict:
     }
 
 
-def track_cached(cache: dict, det_thresh: float = 0.3, **tracker_kwargs) -> dict:
-    """OC-SORT over cached detections. Track frames are positions in the processed sequence."""
+def track_cached(cache: dict, det_thresh: float = 0.3, max_age: int = 60, **tracker_kwargs) -> dict:
+    """OC-SORT over cached detections. Track frames are positions in the processed sequence.
+
+    max_age=60 (2 s at 30 FPS) was chosen on the UAVDT validation intersections: vehicles
+    hidden under signs or behind buses for over a second kept their identity.
+    """
     from tracking import track_detections
 
     dets = [d[d[:, 4] >= det_thresh] for d in cache["detections"]]
-    return track_detections(dets, det_thresh=det_thresh, **tracker_kwargs)
+    return track_detections(dets, det_thresh=det_thresh, max_age=max_age, **tracker_kwargs)
