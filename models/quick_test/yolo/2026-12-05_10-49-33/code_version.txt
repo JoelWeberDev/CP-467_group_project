@@ -1,0 +1,4 @@
+repo: /home/joel/Development/AIProjects/CP-467_group_project
+branch: main
+commit: 018bf0ad7d60ff9932b4ac389ea4a2ba4a4bc6c7
+018bf0a Tune tracking/scoring on UAVDT val, ignore model weights (Joel Weber, 2026-12-04)

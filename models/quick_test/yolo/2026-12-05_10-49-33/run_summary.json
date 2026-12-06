@@ -1,0 +1,48 @@
+{
+  "best_epoch_by_val_f1": {
+    "epoch": 1,
+    "validation": {
+      "loss": 6.615559999999999,
+      "precision": 0.03302,
+      "recall": 0.52658,
+      "map_50": 0.0226,
+      "map_50_95": 0.00967,
+      "f1": 0.062143215153681194
+    },
+    "training": {
+      "loss": 6.0296400000000006
+    }
+  },
+  "best_epoch_by_val_map_50": {
+    "epoch": 1,
+    "validation": {
+      "loss": 6.615559999999999,
+      "precision": 0.03302,
+      "recall": 0.52658,
+      "map_50": 0.0226,
+      "map_50_95": 0.00967,
+      "f1": 0.062143215153681194
+    },
+    "training": {
+      "loss": 6.0296400000000006
+    }
+  },
+  "fps": {
+    "images_per_second": 77.31470564355534,
+    "image_count": 21,
+    "warmup_images": 3,
+    "seconds": 0.271617150000111,
+    "imgsz": 640,
+    "mode": "One image at a time, including preprocessing."
+  },
+  "epoch_count": 1,
+  "files": {
+    "settings": "training_settings.json",
+    "epoch_scores": "epoch_scores.csv",
+    "graph": "performance.png",
+    "library_metrics": "results.csv",
+    "library_config": "args.yaml",
+    "best_weights": "weights/best.pt",
+    "last_weights": "weights/last.pt"
+  }
+}

@@ -65,7 +65,7 @@ Each assess folder gets `report.json`, `vehicles.csv` (wait per vehicle), `waits
   `stop_speed` (0.15); it is moving again above `move_speed` (0.35). Normalising by box size makes the
   threshold independent of altitude.
 - `t_i` is the total of all of a vehicle's stops of at least 1 s (queue creep does not reset it).
-- `Score = (1/N) Σ t_i^a` with `a = 2` by default; `cost_per_minute = Σ t_i^a / minutes` is also reported.
+- `Score = (1/N) Σ t_i^a` with `a = 1.5` by default (chosen on the UAVDT validation sequences, see `reports/intersection_scoring/cost_function_tuning.md`); `cost_per_minute = Σ t_i^a / minutes` is also reported.
 - Speeds are measured after camera motion compensation, so drone drift is not mistaken for movement.
 - Stationary-the-whole-time vehicles visible for over 120 s are treated as parked; tracks split while
   stopped (occlusion) are stitched back together; vehicles waiting at the clip start/end are flagged

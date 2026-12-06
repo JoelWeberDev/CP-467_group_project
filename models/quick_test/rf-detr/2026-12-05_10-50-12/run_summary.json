@@ -1,0 +1,55 @@
+{
+  "best_epoch_by_val_f1": {
+    "epoch": 1,
+    "validation": {
+      "loss": 8.185881614685059,
+      "precision": 0.5305466055870056,
+      "recall": 0.4177215099334717,
+      "f1": 0.46742209792137146,
+      "map_50": 0.38869357109069824,
+      "map_50_95": 0.2105114758014679,
+      "mar": 0.403037965297699
+    },
+    "training": {
+      "loss": 8.06428050994873,
+      "precision": 0.21178343892097473,
+      "recall": 0.3197115361690521,
+      "f1": 0.254789263010025,
+      "map_50": 0.19584523141384125
+    }
+  },
+  "best_epoch_by_val_map_50": {
+    "epoch": 1,
+    "validation": {
+      "loss": 8.185881614685059,
+      "precision": 0.5305466055870056,
+      "recall": 0.4177215099334717,
+      "f1": 0.46742209792137146,
+      "map_50": 0.38869357109069824,
+      "map_50_95": 0.2105114758014679,
+      "mar": 0.403037965297699
+    },
+    "training": {
+      "loss": 8.06428050994873,
+      "precision": 0.21178343892097473,
+      "recall": 0.3197115361690521,
+      "f1": 0.254789263010025,
+      "map_50": 0.19584523141384125
+    }
+  },
+  "fps": {
+    "images_per_second": 37.45256715759224,
+    "image_count": 32,
+    "warmup_images": 3,
+    "seconds": 0.8544140610001705,
+    "mode": "One image at a time, including preprocessing."
+  },
+  "epoch_count": 1,
+  "files": {
+    "settings": "training_settings.json",
+    "epoch_scores": "epoch_scores.csv",
+    "graph": "performance.png",
+    "library_metrics": "metrics.csv",
+    "library_config": "training_config.json"
+  }
+}

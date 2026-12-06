@@ -1,0 +1,33 @@
+{
+  "run_name": "2026-12-05_10-50-12",
+  "model": "RFDETRBase",
+  "train_kwargs": {
+    "dataset_dir": "/home/joel/Development/AIProjects/CP-467_group_project/data/quick_test/uavdt_coco",
+    "epochs": 1,
+    "batch_size": 4,
+    "grad_accum_steps": 4,
+    "lr": 0.0001,
+    "output_dir": "/home/joel/Development/AIProjects/CP-467_group_project/models/quick_test/rf-detr/2026-12-05_10-50-12",
+    "eval_interval": 1,
+    "compute_train_metrics": true,
+    "compute_val_loss": true,
+    "tensorboard": true
+  },
+  "defaults_this_run_relies_on": {
+    "use_ema": true,
+    "best_model_metric": "map",
+    "checkpoint_interval": 10
+  },
+  "metrics": {
+    "correct_detection": "A predicted bounding box is correct if it overlaps a ground-truth bounding box of the same class with an IoU of at least 0.5.",
+    "precision": "TP / (TP + FP). Penalises false positives.",
+    "recall": "TP / (TP + FN). Penalises false negatives.",
+    "f1": "2 * (precision * recall) / (precision + recall).",
+    "map_50": "Mean average precision at IoU 0.5.",
+    "fps": "Images per second, measured once after training on single images. The network shape does not change between epochs, so this speed belongs to the run rather than to one epoch.",
+    "best_epoch": "The epoch with the highest validation F1. Detection matters more here than tight boxes, and F1 rewards both precision and recall.",
+    "library_checkpoint": "checkpoint_best_total.pth is chosen by validation mAP@0.5:0.95, which is RF-DETR's default. That epoch can differ from the best F1 epoch.",
+    "validation_weights": "Validation scores are from the EMA weights.",
+    "training_scores": "Training precision, recall, F1, and mAP are computed on the augmented training images, from the live weights rather than the EMA weights."
+  }
+}

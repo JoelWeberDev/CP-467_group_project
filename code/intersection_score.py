@@ -53,7 +53,7 @@ Tracks = dict[int, list[tuple[int, np.ndarray]]]
 @dataclass
 class ScoringConfig:
     fps: float = 30.0
-    exponent: float = 2.0             # a in C(t) = t^a
+    exponent: float = 1.5             # a in C(t) = t^a (chosen on UAVDT val, see reports/intersection_scoring)
     window_seconds: float = 1.0       # Speed is centre displacement over this window.
     stop_speed: float = 0.15          # Box sizes / s. Below this the vehicle starts waiting.
     move_speed: float = 0.35          # Box sizes / s. Above this a waiting vehicle is moving again.
