@@ -1,0 +1,50 @@
+[
+  {
+    "exponent": 1.0,
+    "kendall_tau_vs_mean_wait": 0.9999999999999999,
+    "censored_share_of_cost": 0.6661018929656461,
+    "top_10pct_vehicles_share_of_cost": 0.7192982456140351,
+    "pooled_score_error": 0.23498149602788287,
+    "median_abs_relative_error": 0.25939849624060146
+  },
+  {
+    "exponent": 1.25,
+    "kendall_tau_vs_mean_wait": 0.9999999999999999,
+    "censored_share_of_cost": 0.7117289477410816,
+    "top_10pct_vehicles_share_of_cost": 0.7754486829676601,
+    "pooled_score_error": 0.2994941275451295,
+    "median_abs_relative_error": 0.300785175144391
+  },
+  {
+    "exponent": 1.5,
+    "kendall_tau_vs_mean_wait": 0.9999999999999999,
+    "censored_share_of_cost": 0.7538527365480007,
+    "top_10pct_vehicles_share_of_cost": 0.8226131313309887,
+    "pooled_score_error": 0.3579521885368403,
+    "median_abs_relative_error": 0.3443127487119779
+  },
+  {
+    "exponent": 2.0,
+    "kendall_tau_vs_mean_wait": 0.9999999999999999,
+    "censored_share_of_cost": 0.8240868890589861,
+    "top_10pct_vehicles_share_of_cost": 0.8921948431347644,
+    "pooled_score_error": 0.4522953961724402,
+    "median_abs_relative_error": 0.4321018036326685
+  },
+  {
+    "exponent": 2.5,
+    "kendall_tau_vs_mean_wait": 0.9999999999999999,
+    "censored_share_of_cost": 0.8751900468495277,
+    "top_10pct_vehicles_share_of_cost": 0.9307191481767486,
+    "pooled_score_error": 0.5188569220921572,
+    "median_abs_relative_error": 0.5058274328166779
+  },
+  {
+    "exponent": 3.0,
+    "kendall_tau_vs_mean_wait": 0.9999999999999999,
+    "censored_share_of_cost": 0.9105220191283805,
+    "top_10pct_vehicles_share_of_cost": 0.9501771021340777,
+    "pooled_score_error": 0.5653223357796044,
+    "median_abs_relative_error": 0.5720489634498619
+  }
+]

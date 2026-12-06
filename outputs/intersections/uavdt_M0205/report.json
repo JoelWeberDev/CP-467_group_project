@@ -1,0 +1,41 @@
+{
+  "name": "UAVDT M0205",
+  "source": "data/uavdt/test/img",
+  "frames": 646,
+  "detector": "data/scoring_weights/yolo_2026-12-05_10-52-11/weights/best.pt",
+  "det_thresh": 0.3,
+  "roi": null,
+  "roi_mode": "filter",
+  "score": 5.796656225293915,
+  "cost_per_minute": 339.1851475481579,
+  "vehicles": 21,
+  "waiting_vehicles": 6,
+  "parked_excluded": 0,
+  "mean_wait_seconds": 1.6968253968253966,
+  "mean_wait_of_waiting": 5.938888888888887,
+  "p90_wait_seconds": 3.466666666666667,
+  "max_wait_seconds": 20.7,
+  "throughput_per_minute": 58.513931888544896,
+  "censored_share_of_cost": 0.7924219678171756,
+  "duration_seconds": 21.53333333333333,
+  "config": {
+    "fps": 30.0,
+    "exponent": 1.5,
+    "window_seconds": 1.0,
+    "stop_speed": 0.15,
+    "move_speed": 0.35,
+    "min_stop_seconds": 1.0,
+    "min_track_seconds": 2.0,
+    "parked_seconds": 120.0,
+    "stitch_seconds": 4.0,
+    "stitch_distance": 0.6,
+    "frame_stride": 1
+  },
+  "exponent_sweep": {
+    "1.25": 3.0639355401360655,
+    "1.5": 5.796656225293915,
+    "2.0": 22.906613756613755,
+    "2.5": 97.73303889604747,
+    "3.0": 432.156795414462
+  }
+}

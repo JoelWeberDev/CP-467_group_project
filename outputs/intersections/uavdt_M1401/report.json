@@ -1,0 +1,41 @@
+{
+  "name": "UAVDT M1401",
+  "source": "data/uavdt/test/img",
+  "frames": 1050,
+  "detector": "data/scoring_weights/yolo_2026-12-05_10-52-11/weights/best.pt",
+  "det_thresh": 0.3,
+  "roi": null,
+  "roi_mode": "filter",
+  "score": 0.878358128408418,
+  "cost_per_minute": 91.85116428499457,
+  "vehicles": 61,
+  "waiting_vehicles": 9,
+  "parked_excluded": 0,
+  "mean_wait_seconds": 0.4595628415300546,
+  "mean_wait_of_waiting": 3.114814814814815,
+  "p90_wait_seconds": 2.1333333333333333,
+  "max_wait_seconds": 5.666666666666667,
+  "throughput_per_minute": 104.57142857142857,
+  "censored_share_of_cost": 0.05815494096981635,
+  "duration_seconds": 35.0,
+  "config": {
+    "fps": 30.0,
+    "exponent": 1.5,
+    "window_seconds": 1.0,
+    "stop_speed": 0.15,
+    "move_speed": 0.35,
+    "min_stop_seconds": 1.0,
+    "min_track_seconds": 2.0,
+    "parked_seconds": 120.0,
+    "stitch_seconds": 4.0,
+    "stitch_distance": 0.6,
+    "frame_stride": 1
+  },
+  "exponent_sweep": {
+    "1.25": 0.6314883506661468,
+    "1.5": 0.878358128408418,
+    "2.0": 1.7565573770491805,
+    "2.5": 3.6493915211041443,
+    "3.0": 7.821151791135398
+  }
+}

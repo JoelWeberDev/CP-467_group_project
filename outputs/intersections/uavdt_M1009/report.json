@@ -1,0 +1,41 @@
+{
+  "name": "UAVDT M1009",
+  "source": "data/uavdt/test/img",
+  "frames": 604,
+  "detector": "data/scoring_weights/yolo_2026-12-05_10-52-11/weights/best.pt",
+  "det_thresh": 0.3,
+  "roi": null,
+  "roi_mode": "filter",
+  "score": 2.32786940542277,
+  "cost_per_minute": 187.30869719130234,
+  "vehicles": 27,
+  "waiting_vehicles": 3,
+  "parked_excluded": 0,
+  "mean_wait_seconds": 0.7592592592592593,
+  "mean_wait_of_waiting": 6.833333333333333,
+  "p90_wait_seconds": 0.493333333333336,
+  "max_wait_seconds": 12.266666666666666,
+  "throughput_per_minute": 80.4635761589404,
+  "censored_share_of_cost": 1.0,
+  "duration_seconds": 20.133333333333333,
+  "config": {
+    "fps": 30.0,
+    "exponent": 1.5,
+    "window_seconds": 1.0,
+    "stop_speed": 0.15,
+    "move_speed": 0.35,
+    "min_stop_seconds": 1.0,
+    "min_track_seconds": 2.0,
+    "parked_seconds": 120.0,
+    "stitch_seconds": 4.0,
+    "stitch_distance": 0.6,
+    "frame_stride": 1
+  },
+  "exponent_sweep": {
+    "1.25": 1.3200885925405925,
+    "1.5": 2.3278694054227698,
+    "2.0": 7.444156378600822,
+    "2.5": 24.38289348478315,
+    "3.0": 81.13537037037037
+  }
+}

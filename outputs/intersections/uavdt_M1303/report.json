@@ -1,0 +1,41 @@
+{
+  "name": "UAVDT M1303",
+  "source": "data/uavdt/test/img",
+  "frames": 445,
+  "detector": "data/scoring_weights/yolo_2026-12-05_10-52-11/weights/best.pt",
+  "det_thresh": 0.3,
+  "roi": null,
+  "roi_mode": "filter",
+  "score": 4.161418999878577,
+  "cost_per_minute": 892.1334215470026,
+  "vehicles": 53,
+  "waiting_vehicles": 4,
+  "parked_excluded": 0,
+  "mean_wait_seconds": 1.0930817610062893,
+  "mean_wait_of_waiting": 14.483333333333334,
+  "p90_wait_seconds": 0.0,
+  "max_wait_seconds": 14.833333333333334,
+  "throughput_per_minute": 214.3820224719101,
+  "censored_share_of_cost": 1.0,
+  "duration_seconds": 14.833333333333334,
+  "config": {
+    "fps": 30.0,
+    "exponent": 1.5,
+    "window_seconds": 1.0,
+    "stop_speed": 0.15,
+    "move_speed": 0.35,
+    "min_stop_seconds": 1.0,
+    "min_track_seconds": 2.0,
+    "parked_seconds": 120.0,
+    "stitch_seconds": 4.0,
+    "stitch_distance": 0.6,
+    "frame_stride": 1
+  },
+  "exponent_sweep": {
+    "1.25": 2.132722462849884,
+    "1.5": 4.161418999878577,
+    "2.0": 15.846415094339621,
+    "2.5": 60.355895566043266,
+    "3.0": 229.9353529000699
+  }
+}

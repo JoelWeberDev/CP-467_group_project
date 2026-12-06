@@ -1,0 +1,77 @@
+{
+  "name": "Lethbridge DJI_0233",
+  "overall_score": 42.85209977395167,
+  "exponent": 1.5,
+  "centre": [
+    990.0,
+    560.0
+  ],
+  "centre_radius": 200.0,
+  "approaches": [
+    {
+      "approach": "upper-left arm",
+      "vehicles": 23,
+      "waiting_vehicles": 12,
+      "share_waiting": 0.5217391304347826,
+      "score": 54.27777640975541,
+      "mean_wait_seconds": 9.589289855072463,
+      "mean_wait_of_waiting": 18.379472222222223,
+      "p90_wait_seconds": 27.547520000000013,
+      "max_wait_seconds": 57.057,
+      "share_of_total_cost": 0.20958634113592675,
+      "censored_vehicles": 4
+    },
+    {
+      "approach": "upper-right arm",
+      "vehicles": 41,
+      "waiting_vehicles": 19,
+      "share_waiting": 0.4634146341463415,
+      "score": 47.66176708547383,
+      "mean_wait_seconds": 8.405958536585366,
+      "mean_wait_of_waiting": 18.139173684210522,
+      "p90_wait_seconds": 28.328300000000002,
+      "max_wait_seconds": 51.98526666666667,
+      "share_of_total_cost": 0.32807043090819626,
+      "censored_vehicles": 0
+    },
+    {
+      "approach": "lower-right arm",
+      "vehicles": 38,
+      "waiting_vehicles": 8,
+      "share_waiting": 0.21052631578947367,
+      "score": 17.904611543688645,
+      "mean_wait_seconds": 3.4420350877192987,
+      "mean_wait_of_waiting": 16.34966666666667,
+      "p90_wait_seconds": 9.279270000000068,
+      "max_wait_seconds": 44.17746666666667,
+      "share_of_total_cost": 0.11422511184893845,
+      "censored_vehicles": 1
+    },
+    {
+      "approach": "lower-left arm",
+      "vehicles": 33,
+      "waiting_vehicles": 11,
+      "share_waiting": 0.3333333333333333,
+      "score": 60.49215684989725,
+      "mean_wait_seconds": 9.425577777777779,
+      "mean_wait_of_waiting": 28.276733333333336,
+      "p90_wait_seconds": 44.79141333333335,
+      "max_wait_seconds": 59.29256666666667,
+      "share_of_total_cost": 0.33513987378554716,
+      "censored_vehicles": 0
+    },
+    {
+      "approach": "in the junction",
+      "vehicles": 4,
+      "waiting_vehicles": 2,
+      "share_waiting": 0.5,
+      "score": 19.32603648592575,
+      "mean_wait_seconds": 5.071733333333334,
+      "mean_wait_of_waiting": 10.143466666666669,
+      "p90_wait_seconds": 13.02634666666667,
+      "max_wait_seconds": 17.35066666666667,
+      "share_of_total_cost": 0.012978242321391349,
+      "censored_vehicles": 1
+    }
+  ]
+}
