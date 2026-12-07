@@ -26,3 +26,6 @@ data/
 *.onnx
 *.engine
 __pycache__/
+
+# Regenerable caches
+outputs/cache/

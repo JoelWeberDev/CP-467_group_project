@@ -1,0 +1,723 @@
+[
+  {
+    "sequence": "M0403",
+    "tracking": {
+      "frames": 514,
+      "gt_boxes": 31403,
+      "gt_ids": 99,
+      "pred_ids": 119,
+      "mota": 0.9064102155844983,
+      "idf1": 0.9155288634479738,
+      "precision": 0.9383759527907548,
+      "recall": 0.9722319523612394,
+      "id_switches": 62,
+      "false_positives": 2005,
+      "false_negatives": 872
+    },
+    "ground_truth": {
+      "score": 20.570579388011957,
+      "cost_per_minute": 6627.408456526809,
+      "vehicles": 92,
+      "waiting_vehicles": 40,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 5.4010869565217385,
+      "mean_wait_of_waiting": 12.4225,
+      "p90_wait_seconds": 17.133333333333333,
+      "max_wait_seconds": 17.133333333333333,
+      "throughput_per_minute": 322.17898832684824,
+      "censored_share_of_cost": 0.9707276134110424,
+      "duration_seconds": 17.133333333333333,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "predicted": {
+      "score": 19.42522230170161,
+      "cost_per_minute": 6666.554891089813,
+      "vehicles": 98,
+      "waiting_vehicles": 44,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 5.229931972789116,
+      "mean_wait_of_waiting": 11.648484848484848,
+      "p90_wait_seconds": 17.133333333333333,
+      "max_wait_seconds": 17.133333333333333,
+      "throughput_per_minute": 343.1906614785992,
+      "censored_share_of_cost": 0.9580611416187764,
+      "duration_seconds": 17.133333333333333,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "relative_error": {
+      "score": -0.055679379015344345,
+      "cost_per_minute": 0.005906748440176871,
+      "mean_wait_seconds": -0.03168898873697185,
+      "vehicles": 0.06521739130434782
+    },
+    "exponent_sweep": {
+      "1.25": {
+        "ground_truth": 10.49174820576231,
+        "predicted": 10.0262468958339,
+        "relative_error": -0.04436832649803259
+      },
+      "1.5": {
+        "ground_truth": 20.570579388011957,
+        "predicted": 19.42522230170161,
+        "relative_error": -0.055679379015344345
+      },
+      "2.0": {
+        "ground_truth": 80.75416666666666,
+        "predicted": 74.73761904761906,
+        "relative_error": -0.07450448524696476
+      },
+      "2.5": {
+        "ground_truth": 323.19984635214814,
+        "predicted": 294.42592589359333,
+        "relative_error": -0.08902826156422017
+      },
+      "3.0": {
+        "ground_truth": 1309.2632644927537,
+        "predicted": 1178.0190627362053,
+        "relative_error": -0.10024278944952766
+      }
+    }
+  },
+  {
+    "sequence": "M1303",
+    "tracking": {
+      "frames": 445,
+      "gt_boxes": 10879,
+      "gt_ids": 60,
+      "pred_ids": 63,
+      "mota": 0.9407114624505929,
+      "idf1": 0.9652141733740401,
+      "precision": 0.9767203650246764,
+      "recall": 0.9641511168305911,
+      "id_switches": 5,
+      "false_positives": 250,
+      "false_negatives": 390
+    },
+    "ground_truth": {
+      "score": 4.344199432179747,
+      "cost_per_minute": 878.60213235096,
+      "vehicles": 50,
+      "waiting_vehicles": 4,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 1.1466666666666667,
+      "mean_wait_of_waiting": 14.333333333333334,
+      "p90_wait_seconds": 0.0,
+      "max_wait_seconds": 14.833333333333334,
+      "throughput_per_minute": 202.24719101123594,
+      "censored_share_of_cost": 1.0,
+      "duration_seconds": 14.833333333333334,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "predicted": {
+      "score": 4.1496162552966185,
+      "cost_per_minute": 856.0331960364709,
+      "vehicles": 51,
+      "waiting_vehicles": 4,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 1.1045751633986927,
+      "mean_wait_of_waiting": 14.083333333333332,
+      "p90_wait_seconds": 0.0,
+      "max_wait_seconds": 14.833333333333334,
+      "throughput_per_minute": 206.29213483146066,
+      "censored_share_of_cost": 1.0000000000000002,
+      "duration_seconds": 14.833333333333334,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "relative_error": {
+      "score": -0.04479149263768818,
+      "cost_per_minute": -0.025687322490441946,
+      "mean_wait_seconds": -0.03670770633834947,
+      "vehicles": 0.02
+    },
+    "exponent_sweep": {
+      "1.25": {
+        "ground_truth": 2.231767579077175,
+        "predicted": 2.140738223098913,
+        "relative_error": -0.040788008944866214
+      },
+      "1.5": {
+        "ground_truth": 4.344199432179747,
+        "predicted": 4.1496162552966185,
+        "relative_error": -0.04479149263768818
+      },
+      "2.0": {
+        "ground_truth": 16.465555555555557,
+        "predicted": 15.59995642701525,
+        "relative_error": -0.0525702959502177
+      },
+      "2.5": {
+        "ground_truth": 62.43571351538711,
+        "predicted": 58.686515536292546,
+        "relative_error": -0.06004893302245327
+      },
+      "3.0": {
+        "ground_truth": 236.8512962962963,
+        "predicted": 220.9271750181554,
+        "relative_error": -0.06723256966354178
+      }
+    }
+  },
+  {
+    "sequence": "M1401",
+    "tracking": {
+      "frames": 1050,
+      "gt_boxes": 15573,
+      "gt_ids": 59,
+      "pred_ids": 100,
+      "mota": 0.6184421755602645,
+      "idf1": 0.7698485621915944,
+      "precision": 0.8494787141615986,
+      "recall": 0.753419379695627,
+      "id_switches": 23,
+      "false_positives": 2079,
+      "false_negatives": 3840
+    },
+    "ground_truth": {
+      "score": 0.9105788177807138,
+      "cost_per_minute": 87.41556650694852,
+      "vehicles": 56,
+      "waiting_vehicles": 9,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 0.494047619047619,
+      "mean_wait_of_waiting": 3.074074074074074,
+      "p90_wait_seconds": 2.5,
+      "max_wait_seconds": 5.0,
+      "throughput_per_minute": 96.0,
+      "censored_share_of_cost": 0.2192549647147193,
+      "duration_seconds": 35.0,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "predicted": {
+      "score": 2.903606940002361,
+      "cost_per_minute": 318.5671614174019,
+      "vehicles": 64,
+      "waiting_vehicles": 17,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 1.1510416666666665,
+      "mean_wait_of_waiting": 4.333333333333333,
+      "p90_wait_seconds": 3.953333333333334,
+      "max_wait_seconds": 12.566666666666666,
+      "throughput_per_minute": 109.71428571428571,
+      "censored_share_of_cost": 0.5135513780415398,
+      "duration_seconds": 35.0,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "relative_error": {
+      "score": 2.188748610558619,
+      "cost_per_minute": 2.6442841263527077,
+      "mean_wait_seconds": 1.3298192771084334,
+      "vehicles": 0.14285714285714285
+    },
+    "exponent_sweep": {
+      "1.25": {
+        "ground_truth": 0.6682461895761758,
+        "predicted": 1.8026784343652027,
+        "relative_error": 1.697626207952674
+      },
+      "1.5": {
+        "ground_truth": 0.9105788177807138,
+        "predicted": 2.903606940002361,
+        "relative_error": 2.188748610558619
+      },
+      "2.0": {
+        "ground_truth": 1.7248015873015874,
+        "predicted": 8.075138888888889,
+        "relative_error": 3.6817784424249393
+      },
+      "2.5": {
+        "ground_truth": 3.3432555151650507,
+        "predicted": 24.05832919464979,
+        "relative_error": 6.196078518534073
+      },
+      "3.0": {
+        "ground_truth": 6.606390211640211,
+        "predicted": 75.02752893518519,
+        "relative_error": 10.356811591750892
+      }
+    }
+  },
+  {
+    "sequence": "M0801",
+    "tracking": {
+      "frames": 298,
+      "gt_boxes": 4147,
+      "gt_ids": 24,
+      "pred_ids": 29,
+      "mota": 0.9508078128767784,
+      "idf1": 0.9759717314487633,
+      "precision": 0.953948883260419,
+      "recall": 0.9990354473113093,
+      "id_switches": 0,
+      "false_positives": 200,
+      "false_negatives": 4
+    },
+    "ground_truth": {
+      "score": 12.035272149569465,
+      "cost_per_minute": 1453.9254945788614,
+      "vehicles": 20,
+      "waiting_vehicles": 10,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 4.126666666666667,
+      "mean_wait_of_waiting": 8.253333333333334,
+      "p90_wait_seconds": 9.933333333333334,
+      "max_wait_seconds": 9.933333333333334,
+      "throughput_per_minute": 120.80536912751677,
+      "censored_share_of_cost": 1.0,
+      "duration_seconds": 9.933333333333334,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "predicted": {
+      "score": 10.888570826889113,
+      "cost_per_minute": 1381.1677089141224,
+      "vehicles": 21,
+      "waiting_vehicles": 10,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 3.801587301587302,
+      "mean_wait_of_waiting": 7.983333333333334,
+      "p90_wait_seconds": 9.166666666666666,
+      "max_wait_seconds": 9.933333333333334,
+      "throughput_per_minute": 126.84563758389261,
+      "censored_share_of_cost": 0.928638510507241,
+      "duration_seconds": 9.933333333333334,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "relative_error": {
+      "score": -0.09527838742901819,
+      "cost_per_minute": -0.050042306800469,
+      "mean_wait_seconds": -0.07877529040695437,
+      "vehicles": 0.05
+    },
+    "exponent_sweep": {
+      "1.25": {
+        "ground_truth": 7.039441249796946,
+        "predicted": 6.426946590852967,
+        "relative_error": -0.08700898795932799
+      },
+      "1.5": {
+        "ground_truth": 12.035272149569465,
+        "predicted": 10.888570826889113,
+        "relative_error": -0.09527838742901819
+      },
+      "2.0": {
+        "ground_truth": 35.398,
+        "predicted": 31.443862433862435,
+        "relative_error": -0.11170511232661641
+      },
+      "2.5": {
+        "ground_truth": 104.8812660619772,
+        "predicted": 91.48846599027516,
+        "relative_error": -0.12769487416168174
+      },
+      "3.0": {
+        "ground_truth": 312.7469851851852,
+        "predicted": 268.0240864197531,
+        "relative_error": -0.14300025542676492
+      }
+    }
+  },
+  {
+    "sequence": "M1009",
+    "tracking": {
+      "frames": 604,
+      "gt_boxes": 10466,
+      "gt_ids": 31,
+      "pred_ids": 41,
+      "mota": 0.8572520542709727,
+      "idf1": 0.9178023647846526,
+      "precision": 0.924667233078448,
+      "recall": 0.9358876361551691,
+      "id_switches": 25,
+      "false_positives": 798,
+      "false_negatives": 671
+    },
+    "ground_truth": {
+      "score": 2.6616491635001878,
+      "cost_per_minute": 222.09787721922098,
+      "vehicles": 28,
+      "waiting_vehicles": 4,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 0.8583333333333333,
+      "mean_wait_of_waiting": 6.008333333333333,
+      "p90_wait_seconds": 1.4066666666666672,
+      "max_wait_seconds": 14.0,
+      "throughput_per_minute": 83.44370860927152,
+      "censored_share_of_cost": 0.9460839652963218,
+      "duration_seconds": 20.133333333333333,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "predicted": {
+      "score": 5.185450130231375,
+      "cost_per_minute": 463.59984608028856,
+      "vehicles": 30,
+      "waiting_vehicles": 5,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 1.4388888888888889,
+      "mean_wait_of_waiting": 8.633333333333335,
+      "p90_wait_seconds": 2.8600000000000065,
+      "max_wait_seconds": 18.433333333333334,
+      "throughput_per_minute": 89.40397350993378,
+      "censored_share_of_cost": 0.9760993811595854,
+      "duration_seconds": 20.133333333333333,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "relative_error": {
+      "score": 0.9482094790480486,
+      "cost_per_minute": 1.0873672989800522,
+      "mean_wait_seconds": 0.6763754045307444,
+      "vehicles": 0.07142857142857142
+    },
+    "exponent_sweep": {
+      "1.25": {
+        "ground_truth": 1.4930450206878896,
+        "predicted": 2.7051289044037663,
+        "relative_error": 0.8118200502470007
+      },
+      "1.5": {
+        "ground_truth": 2.6616491635001878,
+        "predicted": 5.185450130231375,
+        "relative_error": 0.9482094790480486
+      },
+      "2.0": {
+        "ground_truth": 8.887103174603174,
+        "predicted": 19.80077777777778,
+        "relative_error": 1.2280350963363176
+      },
+      "2.5": {
+        "ground_truth": 30.90429803077739,
+        "predicted": 78.04481040416793,
+        "relative_error": 1.525370753493369
+      },
+      "3.0": {
+        "ground_truth": 110.06084259259259,
+        "predicted": 313.5221543209876,
+        "relative_error": 1.848625786752686
+      }
+    }
+  },
+  {
+    "sequence": "M0203",
+    "tracking": {
+      "frames": 1007,
+      "gt_boxes": 5619,
+      "gt_ids": 56,
+      "pred_ids": 86,
+      "mota": 0.7812778074390461,
+      "idf1": 0.8784131463191966,
+      "precision": 0.8421461897356143,
+      "recall": 0.9636946075814202,
+      "id_switches": 10,
+      "false_positives": 1015,
+      "false_negatives": 204
+    },
+    "ground_truth": {
+      "score": 1.0394573037118024,
+      "cost_per_minute": 59.45654487964233,
+      "vehicles": 32,
+      "waiting_vehicles": 3,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 0.42916666666666664,
+      "mean_wait_of_waiting": 4.5777777777777775,
+      "p90_wait_seconds": 0.0,
+      "max_wait_seconds": 8.5,
+      "throughput_per_minute": 57.19960278053625,
+      "censored_share_of_cost": 0.0,
+      "duration_seconds": 33.56666666666666,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "predicted": {
+      "score": 0.9515734975502402,
+      "cost_per_minute": 71.43888422522161,
+      "vehicles": 42,
+      "waiting_vehicles": 3,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 0.37936507936507935,
+      "mean_wait_of_waiting": 5.311111111111111,
+      "p90_wait_seconds": 0.0,
+      "max_wait_seconds": 8.233333333333333,
+      "throughput_per_minute": 75.07447864945382,
+      "censored_share_of_cost": 0.0,
+      "duration_seconds": 33.56666666666666,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "relative_error": {
+      "score": -0.08454777877623021,
+      "cost_per_minute": 0.2015310403561978,
+      "mean_wait_seconds": -0.11604253351826166,
+      "vehicles": 0.3125
+    },
+    "exponent_sweep": {
+      "1.25": {
+        "ground_truth": 0.6617091143622054,
+        "predicted": 0.5976978114230691,
+        "relative_error": -0.09673631743887065
+      },
+      "1.5": {
+        "ground_truth": 1.0394573037118024,
+        "predicted": 0.9515734975502402,
+        "relative_error": -0.08454777877623021
+      },
+      "2.0": {
+        "ground_truth": 2.687847222222222,
+        "predicted": 2.471269841269841,
+        "relative_error": -0.0805765220440328
+      },
+      "2.5": {
+        "ground_truth": 7.2811998018417805,
+        "predicted": 6.570701906381782,
+        "relative_error": -0.09757978283747662
+      },
+      "3.0": {
+        "ground_truth": 20.327657407407408,
+        "predicted": 17.755167548500875,
+        "relative_error": -0.12655122070136404
+      }
+    }
+  },
+  {
+    "sequence": "M0205",
+    "tracking": {
+      "frames": 646,
+      "gt_boxes": 5458,
+      "gt_ids": 27,
+      "pred_ids": 35,
+      "mota": 0.9069256137779407,
+      "idf1": 0.9425058759717954,
+      "precision": 0.9418272662384012,
+      "recall": 0.9670208867717113,
+      "id_switches": 2,
+      "false_positives": 326,
+      "false_negatives": 180
+    },
+    "ground_truth": {
+      "score": 5.3508250073236185,
+      "cost_per_minute": 342.91664907615757,
+      "vehicles": 23,
+      "waiting_vehicles": 6,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 1.5739130434782607,
+      "mean_wait_of_waiting": 6.033333333333332,
+      "p90_wait_seconds": 3.9,
+      "max_wait_seconds": 20.7,
+      "throughput_per_minute": 64.08668730650155,
+      "censored_share_of_cost": 0.8363733438197897,
+      "duration_seconds": 21.53333333333333,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "predicted": {
+      "score": 5.130717670922088,
+      "cost_per_minute": 343.1068163836443,
+      "vehicles": 24,
+      "waiting_vehicles": 6,
+      "parked_excluded": 0,
+      "mean_wait_seconds": 1.5166666666666666,
+      "mean_wait_of_waiting": 6.066666666666667,
+      "p90_wait_seconds": 3.559999999999999,
+      "max_wait_seconds": 20.733333333333334,
+      "throughput_per_minute": 66.87306501547988,
+      "censored_share_of_cost": 0.8268373376040129,
+      "duration_seconds": 21.53333333333333,
+      "config": {
+        "fps": 30.0,
+        "exponent": 1.5,
+        "window_seconds": 1.0,
+        "stop_speed": 0.15,
+        "move_speed": 0.35,
+        "min_stop_seconds": 1.0,
+        "min_track_seconds": 2.0,
+        "parked_seconds": 120.0,
+        "stitch_seconds": 4.0,
+        "stitch_distance": 0.6,
+        "frame_stride": 1
+      }
+    },
+    "relative_error": {
+      "score": -0.041135214868785956,
+      "cost_per_minute": 0.0005545583977886236,
+      "mean_wait_seconds": -0.03637200736648242,
+      "vehicles": 0.043478260869565216
+    },
+    "exponent_sweep": {
+      "1.25": {
+        "ground_truth": 2.8367815640998577,
+        "predicted": 2.7250502135851185,
+        "relative_error": -0.03938665984322725
+      },
+      "1.5": {
+        "ground_truth": 5.3508250073236185,
+        "predicted": 5.130717670922088,
+        "relative_error": -0.041135214868785956
+      },
+      "2.0": {
+        "ground_truth": 21.02086956521739,
+        "predicted": 20.15111111111111,
+        "relative_error": -0.04137595028634983
+      },
+      "2.5": {
+        "ground_truth": 89.37480083721115,
+        "predicted": 85.82162917982818,
+        "relative_error": -0.03975585538763644
+      },
+      "3.0": {
+        "ground_truth": 394.62428019323664,
+        "predicted": 379.6034074074075,
+        "relative_error": -0.03806373185774038
+      }
+    }
+  }
+]

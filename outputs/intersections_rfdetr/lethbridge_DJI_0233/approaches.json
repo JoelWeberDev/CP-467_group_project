@@ -1,0 +1,77 @@
+{
+  "name": "Lethbridge DJI_0233 (RF-DETR)",
+  "overall_score": 41.5451371051497,
+  "exponent": 1.5,
+  "centre": [
+    990.0,
+    560.0
+  ],
+  "centre_radius": 200.0,
+  "approaches": [
+    {
+      "approach": "upper-left arm",
+      "vehicles": 34,
+      "waiting_vehicles": 24,
+      "share_waiting": 0.7058823529411765,
+      "score": 39.83823389856871,
+      "mean_wait_seconds": 8.96091274509804,
+      "mean_wait_of_waiting": 12.69462638888889,
+      "p90_wait_seconds": 26.032673333333335,
+      "max_wait_seconds": 46.2462,
+      "share_of_total_cost": 0.23122760716602148,
+      "censored_vehicles": 5
+    },
+    {
+      "approach": "upper-right arm",
+      "vehicles": 37,
+      "waiting_vehicles": 24,
+      "share_waiting": 0.6486486486486487,
+      "score": 53.48592033380807,
+      "mean_wait_seconds": 10.206592792792794,
+      "mean_wait_of_waiting": 15.73516388888889,
+      "p90_wait_seconds": 29.302606666666662,
+      "max_wait_seconds": 52.35230000000001,
+      "share_of_total_cost": 0.3378328585725336,
+      "censored_vehicles": 1
+    },
+    {
+      "approach": "lower-right arm",
+      "vehicles": 32,
+      "waiting_vehicles": 8,
+      "share_waiting": 0.25,
+      "score": 21.088884726542915,
+      "mean_wait_seconds": 4.0175552083333335,
+      "mean_wait_of_waiting": 16.070220833333334,
+      "p90_wait_seconds": 18.5718866666667,
+      "max_wait_seconds": 44.17746666666667,
+      "share_of_total_cost": 0.1152031308719299,
+      "censored_vehicles": 1
+    },
+    {
+      "approach": "lower-left arm",
+      "vehicles": 37,
+      "waiting_vehicles": 21,
+      "share_waiting": 0.5675675675675675,
+      "score": 49.98759501822972,
+      "mean_wait_seconds": 9.23805765765766,
+      "mean_wait_of_waiting": 16.276577777777778,
+      "p90_wait_seconds": 27.620926666666666,
+      "max_wait_seconds": 56.25620000000001,
+      "share_of_total_cost": 0.315736403389515,
+      "censored_vehicles": 0
+    },
+    {
+      "approach": "in the junction",
+      "vehicles": 1,
+      "waiting_vehicles": 0,
+      "share_waiting": 0.0,
+      "score": 0.0,
+      "mean_wait_seconds": 0.0,
+      "mean_wait_of_waiting": 0.0,
+      "p90_wait_seconds": 0.0,
+      "max_wait_seconds": 0.0,
+      "share_of_total_cost": 0.0,
+      "censored_vehicles": 0
+    }
+  ]
+}
